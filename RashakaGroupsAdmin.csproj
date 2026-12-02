@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk.Web">
 
   <PropertyGroup>
-    <TargetFramework>net7.0</TargetFramework>
+    <TargetFramework>net9.0</TargetFramework>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <UserSecretsId>aspnet-RashakaGroupsAdmin-0ce79e28-4b22-40e7-a142-b5a8a3e7cdb2</UserSecretsId>
@@ -6735,6 +6735,8 @@
     <None Include="wwwroot\Content\bower_components\select2\tests\vendor\jquery-1.7.2.js" />
     <None Include="wwwroot\Content\bower_components\select2\tests\vendor\jquery-2.2.4.js" />
     <None Include="wwwroot\Content\bower_components\select2\tests\vendor\qunit-1.23.1.js" />
+    <None Include="wwwroot\Content\FrontEnd\css\style.11-12-2022css" />
+    <None Include="wwwroot\Content\FrontEnd\css\style.5-1-2023css" />
   </ItemGroup>
 
   <ItemGroup>

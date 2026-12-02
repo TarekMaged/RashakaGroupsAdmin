@@ -2227,6 +2227,7 @@ table tbody td:nth-of-type(3){
 }
 .postDate span {
     font-family: bodyFont;
+    margin-left:5px;
 }
 .postDetails .pinPost,.postDetails .joinService {
     background-color: #0044b1;
@@ -2699,7 +2700,7 @@ li.active .home {
     -moz-border-radius: 0 0 18px 18px;
     margin-top: -5px;
     margin-bottom: 15px;
-    display: block;
+    display: none;
 }
 .activeGroup ul {
 

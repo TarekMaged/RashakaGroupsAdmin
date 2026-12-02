@@ -116,7 +116,7 @@ namespace RashakaGroupsAdmin.Services
                 }
 
 
-                HttpRequestMessage request = new HttpRequestMessage(HttpMethod.Post, "http://localhost:8080/api/Groups/AddGroup");
+                HttpRequestMessage request = new HttpRequestMessage(HttpMethod.Post, "https://api.rashaqa.net/api/Groups/AddGroup");
                 request.Content = multiPartStream;
                 HttpCompletionOption option = HttpCompletionOption.ResponseContentRead;
                 System.Net.ServicePointManager.ServerCertificateValidationCallback = ((sender, certificate, chain, sslPolicyErrors) => true);
@@ -207,19 +207,19 @@ namespace RashakaGroupsAdmin.Services
             var today = DateTime.Today;
             var yearStart = new DateTime(today.Year, 1, 1);
             var yearEnd = new DateTime(today.Year, DateTime.Now.Month, today.Day);
-            return DapperService<StepModel>.Query("select sum([count]+0.0) as steps,sum(distance+0.0) as distance,month([date]) as [month] from steps where accountId in   ( select  accountid from groupusers where groupid=" + groupId + " and joindate<='" + DateTime.Now.Date + "') and  date>='" + yearStart + "' and date<='" + yearEnd + "' and typeid<3 group by month([date])");
+            return DapperService<StepModel>.Query("select sum([count]+0.0) as steps,sum(distance+0.0) as distance,month([date]) as [month] from steps where accountId in   ( select  accountid from groupusers where groupid=" + groupId + " and joindate<='" + DateTime.Now.ToString("yyyy-MM-dd") + "') and  date>='" + yearStart.ToString("yyyy-MM-dd") + "' and date<='" + yearEnd.ToString("yyyy-MM-dd") + "' and typeid<3 group by month([date])");
         }
         private IEnumerable<StepModel> GetGroupStepsByWeekDays(int groupId)
         {
             DateTime firstDayOfWeek = FirstDayOfWeek(DateTime.Now);
-            return DapperService<StepModel>.Query("select sum([count]+0.0) as steps,sum(distance+0.0) as distance,[date] from steps where accountId in  ( select  accountid from groupusers where groupid=" + groupId + " and joindate<='" + DateTime.Now.Date + "') and  date>='" + firstDayOfWeek + "' and date<='" + DateTime.Now.Date + "' and typeid<3 group by [date]");
+            return DapperService<StepModel>.Query("select sum([count]+0.0) as steps,sum(distance+0.0) as distance,[date] from steps where accountId in  ( select  accountid from groupusers where groupid=" + groupId + " and joindate<='" + DateTime.Now.ToString("yyyy-MM-dd") + "') and  date>='" + firstDayOfWeek.ToString("yyyy-MM-dd") + "' and date<='" + DateTime.Now.ToString("yyyy-MM-dd") + "' and typeid<3 group by [date]");
         }
         private IEnumerable<StepModel> GetGroupStepsByMonthDays(int groupId)
         {
             var today = DateTime.Today;
             var monthStart = new DateTime(today.Year, today.Month, 1);
             var monthEnd = monthStart.AddMonths(1).AddDays(-1);
-            return DapperService<StepModel>.Query("select sum([count]+0.0) as steps,sum(distance+0.0) as distance,Day([date]) as [day] from steps where accountId in   ( select  accountid from groupusers where groupid=" + groupId + " and joindate<='" + DateTime.Now.Date + "') and  date>='" + monthStart + "' and date<='" + monthEnd + "' and typeid<3 group by Day([date])");
+            return DapperService<StepModel>.Query("select sum([count]+0.0) as steps,sum(distance+0.0) as distance,Day([date]) as [day] from steps where accountId in   ( select  accountid from groupusers where groupid=" + groupId + " and joindate<='" + DateTime.Now.ToString("yyyy-MM-dd") + "') and  date>='" + monthStart.ToString("yyyy-MM-dd") + "' and date<='" + monthEnd.ToString("yyyy-MM-dd") + "' and typeid<3 group by Day([date])");
         }
         public IEnumerable<Group> GetUserGroups(int accountId)
         {

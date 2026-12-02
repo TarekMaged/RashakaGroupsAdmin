@@ -183,47 +183,47 @@
 </div>-->
 @section Scripts {
     <script>
-    $(document).ready(function () {
-        SelectActivateMenuItem('statistics');
-        $('.stepsLoader').show();
-        var id = '@Model.group.id';
-        $.post("/Groups/GetGroupSteps?id=" + id, function (result) {
-            $('.graphHeader').append(result);
-        $('.stepsLoader').hide();
-    });
-    });
-        function ShareWeekUserAsPost() {
-            if (confirm("هل تريد مشاركته كمنشور فى المجموعة ؟")) {
-             var user = '@Model.TopWeekAccount.name';
-            var steps = '@Model.TopWeekAccount.weekStepsCount';
-              $.post('/Groups/ShareWeekUserAsPost', { user: user, steps: steps, groupId: '@Model.group.id' }, function (res) {
-               if (res == true) {
-                alert('تم النشر بنجاح')
-               } else {
-                   alert('حدث خطأ')
-               }
-        })
-            }
+            $(document).ready(function () {
+                SelectActivateMenuItem('statistics');
+                $('.stepsLoader').show();
+                var id = '@Model.group.id';
+                $.get("/Groups/GetGroupSteps?id=" + id, function (result) {
+                    $('.graphHeader').append(result);
+                $('.stepsLoader').hide();
+            });
+            });
+                function ShareWeekUserAsPost() {
+                    if (confirm("هل تريد مشاركته كمنشور فى المجموعة ؟")) {
+                     var user = '@Model.TopWeekAccount.name';
+                    var steps = '@Model.TopWeekAccount.weekStepsCount';
+                      $.post('/Groups/ShareWeekUserAsPost', { user: user, steps: steps, groupId: '@Model.group.id' }, function (res) {
+                       if (res == true) {
+                        alert('تم النشر بنجاح')
+                       } else {
+                           alert('حدث خطأ')
+                       }
+                })
+                    }
 
-        }
+                }
 
-        $(document).on('click', '.distanceTab', function () {
-            $('.averageStepsDistance').html('@Model.averageWeekDistance.FormattedNumber()');
-            $('.currentNumber').html('@Model.totalWeekDistance.FormattedNumber()');
+                $(document).on('click', '.distanceTab', function () {
+                    $('.averageStepsDistance').html('@Model.averageWeekDistance.FormattedNumber()');
+                    $('.currentNumber').html('@Model.totalWeekDistance.FormattedNumber()');
+                });
+                $(document).on('click', '.stepsTab', function () {
+                    $('.averageStepsDistance').html('@Model.averageWeekSteps.FormattedNumber()');
+                    $('.currentNumber').html('@Model.totalWeekSteps.FormattedNumber()');
+                });
+
+        $('.timingTab a').click(function () {
+            $('.timingTab li').removeClass("active");
+            $(this).parent('li').addClass("active");
         });
-        $(document).on('click', '.stepsTab', function () {
-            $('.averageStepsDistance').html('@Model.averageWeekSteps.FormattedNumber()');
-            $('.currentNumber').html('@Model.totalWeekSteps.FormattedNumber()');
+        $('.typesTab a').click(function () {
+            $('.typesTab li').removeClass("active");
+            $(this).parent('li').addClass("active");
         });
-
-$('.timingTab a').click(function () {
-    $('.timingTab li').removeClass("active");
-    $(this).parent('li').addClass("active");
-});
-$('.typesTab a').click(function () {
-    $('.typesTab li').removeClass("active");
-    $(this).parent('li').addClass("active");
-});
     </script>
 }
 

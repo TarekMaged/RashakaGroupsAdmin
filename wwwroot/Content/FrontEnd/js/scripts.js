@@ -415,9 +415,9 @@ function openFileUpload(item, e) {
     }
 }
 $('.editProfileImage').click(function () {
-    
+
     if (confirm("هل تريد تغيير الصورة الشخصيه")) {
-         $(this).parent().find("#userProfileImgBrowser").click();
+        $(this).parent().find("#userProfileImgBrowser").click();
     }
 })
 $('#userProfileImgBrowser').on('change', function () {
@@ -426,10 +426,10 @@ $('#userProfileImgBrowser').on('change', function () {
     var image = document.getElementById("userProfileImgBrowser").files[0];
     formData.append('image', image);
     var accountId = $('#userAccountId').val();
-        formData.append('accountId', accountId);
+    formData.append('accountId', accountId);
     $.ajax({
         url: "https://api.rashaqa.net/api/users/UpdateProfileImage?accountId=" + accountId,
-        data: formData ,
+        data: formData,
         type: "Post",
         contentType: false,
         processData: false,
@@ -442,26 +442,26 @@ $('#userProfileImgBrowser').on('change', function () {
             window.location.reload();
         },
         error: function (e) {
-            alert( e.responseText)
+            alert(e.responseText)
             if (e.status == "401") {
             } else {
                 //errorfound();
             }
         }
     });
-   // debugger
-   //var myfile = $(this).val();
-   // var ext = myfile.toLowerCase().split('.').pop();
-   // if (ext == "png" || ext == "gif" || ext == "jpg" || ext == "jpeg") {
-   //     if (myfile.files && myfile.files[0]) {
-   //         var src = window.URL.createObjectURL(myfile.files[0]);
-   //         $(this).parent().parent().find("#userProfileImage").attr('src', src);
-   //     }
-   // }
-   // else {
-   //     myfile.val('');
-   //     alert("file is not image");
-   // }
+    // debugger
+    //var myfile = $(this).val();
+    // var ext = myfile.toLowerCase().split('.').pop();
+    // if (ext == "png" || ext == "gif" || ext == "jpg" || ext == "jpeg") {
+    //     if (myfile.files && myfile.files[0]) {
+    //         var src = window.URL.createObjectURL(myfile.files[0]);
+    //         $(this).parent().parent().find("#userProfileImage").attr('src', src);
+    //     }
+    // }
+    // else {
+    //     myfile.val('');
+    //     alert("file is not image");
+    // }
 });
 
 function loadFile(uploader) {

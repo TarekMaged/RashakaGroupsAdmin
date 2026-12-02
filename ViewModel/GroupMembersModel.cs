@@ -1,7 +1,9 @@
 ﻿using RashakaGroupsAdmin.Repository.Interfaces;
+using RashakaGroupsAdmin.Services;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Runtime.Serialization;
 using System.Web;
 
 namespace RashakaGroupsAdmin.ViewModel
@@ -22,7 +24,16 @@ namespace RashakaGroupsAdmin.ViewModel
     {
         public int Id { get; set; }
         public string Name { get; set; }
-        public string Image { get; set; }
+        [IgnoreDataMember]
+        public string _image;
+        public string Image
+        {
+            get { return _image; }
+            set
+            {
+                _image = ImagesSevice.GetProfileImageUrl(value);
+            }
+        }
         public string Gender { get; set; }
         public string Email { get; set; }
         public int Steps { get; set; }

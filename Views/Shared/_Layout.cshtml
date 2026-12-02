@@ -1,5 +1,4 @@
-﻿@using Microsoft.AspNetCore.Mvc.Infrastructure;
-@{
+﻿@{
     string[] data = User.Identity.Name.Split('|');
     var accountId = data[0];
     string userName = data.Length > 1 ? data[1] : "";
@@ -18,7 +17,7 @@
     <link rel="stylesheet" href="~/content/frontend/css/datatables.min.css">
     <link rel="stylesheet" href="~/content/frontend/css/bootstrap.min.css">
     <link rel="stylesheet" href="~/content/frontend/css/charts.min.css">
-    <link rel="stylesheet" href="~/content/frontend/css/style.css?v=34">
+    <link rel="stylesheet" href="~/content/frontend/css/style.css?v=35">
     <title>الرئيسية - المجموعات</title>
     <style>
         /* .socialInfo p, */
@@ -27,33 +26,33 @@
         }
 
         /* .profileImage, .userDp img, .postedBy img {
-                        border-radius: 50%
-                    }*/
+                                                border-radius: 50%
+                                            }*/
 
         /* .loader {
-                    margin: auto;
-                    border: 10px #0eb25d;
-                    border-radius: 50%;
-                    border-top: 10px solid #598fff;
-                    width: 50px;
-                    height: 50px;
-                    animation: spinner 4s linear infinite;
-                    position: relative;
-                    display: none;
-                    margin-left: auto;
-                    margin-right: auto;
-                    bottom: 60%;
-                }
+                                            margin: auto;
+                                            border: 10px #0eb25d;
+                                            border-radius: 50%;
+                                            border-top: 10px solid #598fff;
+                                            width: 50px;
+                                            height: 50px;
+                                            animation: spinner 4s linear infinite;
+                                            position: relative;
+                                            display: none;
+                                            margin-left: auto;
+                                            margin-right: auto;
+                                            bottom: 60%;
+                                        }
 
-                @@keyframes spinner {
-                    0% {
-                        transform: rotate(0deg);
-                    }
+                                        @@keyframes spinner {
+                                            0% {
+                                                transform: rotate(0deg);
+                                            }
 
-                    100% {
-                        transform: rotate(360deg);
-                    }
-                }*/
+                                            100% {
+                                                transform: rotate(360deg);
+                                            }
+                                        }*/
     </style>
 </head>
 <body>
@@ -92,9 +91,8 @@
                                                 <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="true">
                                                     <span class="groups"></span>    مجموعاتك
                                                 </a>
-                                                <div class="dropdown-menu show" aria-labelledby="navbarDropdown" id="sideMenu">
-                                                    @* @Html.Action("menuGroups", "Home")*@
-
+                                                <div class="dropdown-menu show" id="groupMenus" aria-labelledby="navbarDropdown">
+                                                    @* @Html.RenderPartial("menuGroups", "Home") *@
                                                 </div>
                                             </li>
 
@@ -329,147 +327,157 @@
     <script src="~/content/frontend/js/scripts.js?v=10"></script>
 
 
-    @RenderSection("scripts", required: false)
+    @RenderSection("Scripts", required: false)
     <script>
-
+       
         function ShowPage(url) {
-            var groupId = localStorage.getItem("currentGroupId");
-            if (groupId != null) {
-                window.location.href = url + groupId
-            }
-        }
+              var groupId = localStorage.getItem("currentGroupId");
+              if (groupId != null) {
+                  window.location.href = url + groupId
+              }
+          }
 
         function ShowUserProfile(accountId, groupId) {
-            window.location.href = "/groupUsers/UserProfile?accountid=" + accountId + "&groupId=" + groupId;
+          window.location.href = "/groupUsers/UserProfile?accountid=" + accountId + "&groupId=" + groupId;
         }
-        //click group card or groups from right side menu
-        $(document).on("click", '.groupCard', function () {
-            SetGroupIdInLocalStorage(this);
-        });
-        //click group icon on left side menu
-        $(document).on("click", '.menuGroups', '.groupCard', function () {
-            $('.menuGroups').parent().find('.activeGroup').css('display', 'none');
-            $('.menuGroups').removeClass('active');
-            $(this).parent().find('.activeGroup').find('li').removeClass('active');
-            $(this).addClass('active');
-            $(this).parent().find('.activeGroup').css('display', 'block');
-            SetGroupIdInLocalStorage(this);
-        });
+               //click group card or groups from right side menu
+              $(document).on("click", '.groupCard', function () {
+                  SetGroupIdInLocalStorage(this);
+              });
+              //click group icon on left side menu
+              $(document).on("click", '.menuGroups', '.groupCard', function () {
+                  debugger
+                  // $('.menuGroups').parent().find('.activeGroup').css('display', 'none');
+                   $("#groupItem" + currentGroupId).css('display', 'none');
+                  $('.menuGroups').removeClass('active');
+                  // $(this).parent().find('.activeGroup').find('li').removeClass('active');
+                   $("#groupItem" + currentGroupId).find('li').removeClass('active');
+                  $(this).addClass('active');
+                  // $(this).parent().find('.activeGroup').css('display', 'block');
+                  $("#menuItem" + currentGroupId).addClass("active");
+                 $("#groupItem" + currentGroupId).css('display', 'block');
+                $("#groupItem" + currentGroupId).attr("style", "display: block !important;");
+                  SetGroupIdInLocalStorage(this);
+              });
 
 
-        function SetGroupIdInLocalStorage(item) {
-            var itemGroupId = $(item).attr("id");
-            if (itemGroupId != null) {
-                var id = itemGroupId.substr(8);
-                if (id > 0) {
-                    localStorage.setItem("currentGroupId", id);
-                }
-            }
+              function SetGroupIdInLocalStorage(item) {
+                  var itemGroupId = $(item).attr("id");
+                  if (itemGroupId != null) {
+                      var id = itemGroupId.substr(8);
+                      if (id > 0) {
+                          localStorage.setItem("currentGroupId", id);
+                      }
+                  }
+              }
+
+          function SelectActivateMenuItem(itemClass) {
+          var currentGroupId = localStorage.getItem("currentGroupId");
+          if (itemClass == 'homeItem') {
+                  // $('.menuGroups').parent().find('.activeGroup').find('li').removeClass('active');
+                  $("#groupItem" + currentGroupId).find('li').removeClass('active');
+          } else {
+               $("#groupItem" + currentGroupId).find('li').removeClass('active');
+              // $('#menuItem' + currentGroupId).parent().find('.activeGroup').find('li').removeClass('active');
+              // $('#menuItem' + currentGroupId).parent().find('.activeGroup').find('.' + itemClass).parent().addClass('active');
+               $("#groupItem" + currentGroupId) .find('.' + itemClass).parent().addClass('active');
+          }
         }
 
-        function SelectActivateMenuItem(itemClass) {
-            var currentGroupId = localStorage.getItem("currentGroupId");
-            if (itemClass == 'homeItem') {
-                $('.menuGroups').parent().find('.activeGroup').find('li').removeClass('active');
-            } else {
-                $('#menuItem' + currentGroupId).parent().find('.activeGroup').find('li').removeClass('active');
-                $('#menuItem' + currentGroupId).parent().find('.activeGroup').find('.' + itemClass).parent().addClass('active');
-            }
-        }
-
-        $(document).ready(function () {
-            //localStorage.setItem("profileImage", "@profileImage")
-
-            var groupId = localStorage.getItem("currentGroupId");
-          //  alert(groupId)
-            $('#activeGroup' + groupId).css('display', 'block');
-            var image = localStorage.getItem("profileImage");
-            if (image != '' && image != null) {
-                $('#userProfileImage').attr('src', image);
-            }
-            $.get("/home/MenuGroups", function (res) {
-                $('#sideMenu').html(res);
-            });
-
-
-
+       $(document).ready(function () {
+              var image = localStorage.getItem("profileImage");
+               if (image!='' &&image!=null) {
+                      $('#userProfileImage').attr('src', image);
+                  }
 
 
             if (window.location.href.indexOf("home/index") != -1 || window.location.pathname == '/') {
                 //alert();
-                $('.homeItem').addClass("active");
-                $(".sideList .dropdown-item").removeClass("active");
-            } else {
-                var currentGroupId = localStorage.getItem("currentGroupId");
-                //alert(currentGroupId)
-                $(".sideList .dropdown-item").removeClass("active"); /* remove active from all groups */
-                $("#menuItem" + currentGroupId).addClass("active"); /* add active to selected groupId only */
-                $("#menuItem" + currentGroupId).parent().find(".activeGroup").css('display', 'block');
-            }
+              $('.homeItem').addClass("active");
+              $(".sideList .dropdown-item").removeClass("active");
+          } else {
+              var currentGroupId = localStorage.getItem("currentGroupId");
+              $(".sideList .dropdown-item").removeClass("active"); /* remove active from all groups */
+              $("#menuItem" + currentGroupId).addClass("active"); /* add active to selected groupId only */
+              // $("#menuItem" + currentGroupId).parent().find(".activeGroup").css('display', 'block');
+               $("#menuItem" + currentGroupId).addClass("active");
+                 $("#groupItem" + currentGroupId).css('display', 'block');
+                $("#groupItem" + currentGroupId).attr("style", "display: block !important;");
+          }
 
-            $.get("/Home/NotificationCount?accountId=@accountId", function (res) {
-                $('.notificationBell').find('span').html(res);
-            });
+
+              $("#groupMenus").load("/home/MenuGroups");
+              var currentGroupId = localStorage.getItem("currentGroupId");
+              // // alert(currentGroupId)
+                $("#menuItem" + currentGroupId).addClass("active");
+                $("#groupItem" + currentGroupId).css('display', 'block');
+               $("#groupItem" + currentGroupId).attr("style", "display: block !important;");
+
+
+
+          $.get("/Home/NotificationCount?accountId=@accountId", function(res) {
+              $('.notificationBell').find('span').html(res);
+          });
         });
 
-        $('.declinePin').click(function () {
-            $('#pinnedPostId').val('');
+        $('.declinePin').click(function() {
+          $('#pinnedPostId').val('');
         });
 
 
 
-        $(document).on("click", ".groupOptions d-none d-md-none d-lg-block", function () {
-            $('#GroupIdDelete').val('');
-            $(".optionPopup").hide();
+        $(document).on("click", ".groupOptions d-none d-md-none d-lg-block", function() {
+          $('#GroupIdDelete').val('');
+          $(".optionPopup").hide();
         });
 
-        //click the notification icon
-        $('.notificationBell').click(function () {
-            $.get("/Home/Notification?accountId=@accountId", function (res) {
-                var rows = '';
-                $.each(res, function (i, item) {
-                    var isReadClass = "";
-                    if (item.isRead == true) {
-                        isReadClass = "new";
-                    }
-                    var html = '<li class="' + isReadClass + '">' +
-                        '<a href="#" onclick="openNot(this)">' +
-                        '<input type="hidden" class="notiTypeId" value="' + item.id + '"/>' +
-                        '<input type="hidden" class="notiType" value="' + item.type + '"/>' +
-                        '<input type="hidden" class="notipostId" value="' + item.postId + '"/>' +
-                        '<input type="hidden" class="notigroupId" value="' + item.groupId + '"/>' +
-                        '<input type="hidden" class="notiAccountId" value="' + item.from_accountId + '"/>' +
-                        '        <div class="row">' +
-                        '            <div class="col-auto notImg">' +
-                        '                <img src="' + item.image + '">' +
-                        '            </div>' +
-                        '            <div class="col">' +
-                        '                <p class="notInfo"> <span>"' + item.message + '"</span></p>' +
-                        '                <p class="notDate">"' + item.date + '"' +
-                        '            </div>' +
-                        '        </div>' +
-                        '    </a>' +
-                        '</li>';
-                    rows += html;
-                });
-                $('#notificationItems').prepend(rows);
-            });
+              //click the notification icon
+        $('.notificationBell').click(function() {
+          $.get("/Home/Notification?accountId=@accountId", function(res) {
+              var rows = '';
+              $.each(res, function(i, item) {
+                  var isReadClass = "";
+                  if (item.isRead == true) {
+                      isReadClass = "new";
+                  }
+                  var html = '<li class="' + isReadClass + '">' +
+                          '<a href="#" onclick="openNot(this)">' +
+                          '<input type="hidden" class="notiTypeId" value="' + item.id + '"/>' +
+                      '<input type="hidden" class="notiType" value="' + item.type + '"/>' +
+                      '<input type="hidden" class="notipostId" value="' + item.postId + '"/>' +
+                          '<input type="hidden" class="notigroupId" value="' + item.groupId + '"/>' +
+                          '<input type="hidden" class="notiAccountId" value="' + item.from_accountId + '"/>' +
+                      '        <div class="row">' +
+                      '            <div class="col-auto notImg">' +
+                      '                <img src="' + item.image + '">' +
+                      '            </div>' +
+                      '            <div class="col">' +
+                      '                <p class="notInfo"> <span>"' + item.Message + '"</span></p>' +
+                      '                <p class="notDate">"' + item.date + '"' +
+                      '            </div>' +
+                      '        </div>' +
+                      '    </a>' +
+                      '</li>';
+                  rows += html;
+              });
+              $('#notificationItems').prepend(rows);
+          });
         });
 
-        function openNot(item) {
-            debugger
-            var id = $(item).find('.notiTypeId').val()
-            $.post("/home/readNotification", { id: id }, function () {
+          function openNot(item) {
+              debugger
+              var id = $(item).find('.notiTypeId').val()
+              $.post("/home/readNotification",{ id:id }, function () {
 
-            })
-            var type = $(item).find('.notiType').val();
-            if (type == 'addPost' || type == 'addPostComment') {
-                window.location.href = '/posts/details/' + $(item).find('.notipostId').val();
-            } else if (type == 'joinGroup') {
-                window.location.href = '/groupUsers/UserProfile?accountid=' + $(item).find('.notiAccountId').val() + '&groupId=' + $(item).find('.notigroupId').val();// '/groups/details/' + $(item).find('.notigroupId').val();
-            } else if (type == 'addPostLike') {
-                window.location.href = '/posts/details/' + $(item).find('.notipostId').val();
-            }
+              })
+          var type = $(item).find('.notiType').val();
+          if (type == 'addPost' || type == 'addPostComment') {
+              window.location.href = '/posts/details/' + $(item).find('.notipostId').val();
+          } else if (type == 'joinGroup') {
+                  window.location.href = '/groupUsers/UserProfile?accountid=' + $(item).find('.notiAccountId').val() + '&groupId=' + $(item).find('.notigroupId').val();// '/groups/details/' + $(item).find('.notigroupId').val();
+          } else if (type == 'addPostLike') {
+              window.location.href = '/posts/details/' + $(item).find('.notipostId').val();
+          }
         }
 
     </script>

@@ -1,15 +1,15 @@
 ﻿@model IEnumerable<RashakaGroupsAdmin.Models.Group>
-@{ 
+@{
     int index = 1;
 }
 @foreach (var item in Model)
 {
     <div class="navItem-wrapper">
-        <a class="dropdown-item menuGroups"  href="/Groups/details/@item.id" id="menuItem@(item.id)" >
+        <a class="dropdown-item menuGroups" href="/Groups/details/@item.id" id="menuItem@(item.id)">
             <img src="https://api.rashaqa.net/Images/groups/@item.image" class="groupImg">
             @item.name
         </a>
-        <div class="activeGroup" id="activeGroup@(item.id)">
+        <div class="activeGroup" id="groupItem@(item.id)">
             <ul>
                 <li>
                     <a href="/Groupusers/members?groupId=@item.id" class="members"><i></i>أعضاء</a>
@@ -18,10 +18,10 @@
                     <a href="/Groups/details?id=@item.id" class="statistics"> <i></i>إحصائات</a>
                 </li>
                 <li>
-                    <a href="/posts/GroupPosts?groupId=@item.id" class="groupPosts"><i></i>منشورات</a>
+                    <a href="/posts/Index?groupId=@item.id" class="groupPosts"><i></i>منشورات</a>
                 </li>
                 @*<li>
-                    <a href="/posts/GroupPosts?groupId=@item.id" class="products"><i></i>المنتجات</a>
+                    <a href="/posts/Index?groupId=@item.id" class="products"><i></i>المنتجات</a>
                 </li>*@
                 <li>
                     <a href="/Groups/reporting/@item.id" class="groupReports"><i></i> إبلاغات</a>

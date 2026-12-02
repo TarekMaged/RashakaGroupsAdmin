@@ -1,8 +1,10 @@
 ﻿
 using RashakaGroupsAdmin.Models;
+using RashakaGroupsAdmin.Services;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
+using System.Runtime.Serialization;
 using X.PagedList;
 
 namespace RashakaGroupsAdmin.ViewModel
@@ -44,7 +46,16 @@ namespace RashakaGroupsAdmin.ViewModel
         public Nullable<int> eventId { get; set; } = 0;
         public string eventName { get; set; } = string.Empty;
         public Nullable<bool> compareSteps { get; set; }
-        public string profileImage { get; set; } = string.Empty;
+        [IgnoreDataMember]
+        public string _profileImage;
+        public string profileImage
+        {
+            get { return _profileImage; }
+            set
+            {
+                _profileImage = ImagesSevice.GetProfileImageUrl(value);
+            }
+        }
         public string name { get; set; } = string.Empty;
         public bool? isLiked { get; set; } = false;
         public int rowsCount { get; set; }

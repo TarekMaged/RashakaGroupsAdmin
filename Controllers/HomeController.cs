@@ -43,8 +43,7 @@ namespace RashakaGroupsAdmin.Controllers
             {
                 return PartialView(groups);
             }
-            //groups = repo.iRashaka<GroupUser>().GetAll(X => x.accountId == accountId && X.isAdmin == true).Select(x => x.Group).ToList();
-            groups = groupService.GetUserGroups(accountId);
+             groups = groupService.GetUserGroups(accountId);
             return PartialView("MenuGroups", groups.ToList());
         }
 

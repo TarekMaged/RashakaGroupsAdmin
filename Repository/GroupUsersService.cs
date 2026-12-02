@@ -197,7 +197,7 @@ namespace RashakaGroupsAdmin.Repository
         {
             DateTime yesterday = DateTime.Now.AddDays(-1);
             return DapperService<MembersModel>.Query(" select   ac.id,ac.name,ac.email,ac.image,ac.gender,gu.joindate,"
-           + "steps=case when gu.[yesterdayDate]='" + yesterday.Date.ToString("dd-MM-yyyy") + "' then gu.[yesterdayStepsCount] else 0 end,"
+           + "steps=case when gu.[yesterdayDate]='" + yesterday.Date.ToString("yyyy-MM-dd") + "' then gu.[yesterdayStepsCount] else 0 end,"
          + "distance=gu.[yesterdayDistance],"
            + " gu.[yesterdayDate],isAdmin  from [GroupUsers] gu join accounts ac on gu.accountid = ac.id   where groupid = " + groupId + " order by steps desc OFFSET(" + page + " - 1) *10 ROWS FETCH NEXT 10 ROWS ONLY");
         }
@@ -205,14 +205,14 @@ namespace RashakaGroupsAdmin.Repository
         {
             DateTime startDate = DateTime.Now.AddDays(-7);
             return DapperService<MembersModel>.Query("select   ac.id,ac.name,ac.email,ac.image,ac.gender,gu.joindate,"
-                + "steps=case when gu.[lastUploadDate]>='" + startDate.Date.ToString("dd-MM-yyyy") + "' and gu.[lastUploadDate]<='" + DateTime.Now.Date.ToString("dd-MM-yyyy") + "' then gu.[weekStepsCount] else 0 end,"
+                + "steps=case when gu.[lastUploadDate]>='" + startDate.Date.ToString("yyyy-MM-dd") + "' and gu.[lastUploadDate]<='" + DateTime.Now.Date.ToString("yyyy-MM-dd") + "' then gu.[weekStepsCount] else 0 end,"
                + "gu.weekDistance as distance,   gu.[lastUploadDate] ,isAdmin from  [GroupUsers] gu join  accounts ac on gu.accountid = ac.id   where groupid = " + groupId + " order by steps desc OFFSET(" + page + " - 1) *10 ROWS FETCH NEXT 10 ROWS ONLY");
 
         }
         public IEnumerable<MembersModel> GetMonthSteps(int? groupId, int page)
         {
             DateTime startDate = DateTime.Now.AddDays(-30);
-            return DapperService<MembersModel>.Query(" select   ac.id,ac.name,ac.email,ac.image,ac.gender,gu.joindate, steps=case when gu.[lastUploadDate]>='" + startDate.Date.ToString("dd-MM-yyyy") + "' and gu.[lastUploadDate]<='" + DateTime.Now.Date.ToString("dd-MM-yyyy") + "' then gu.[monthStepsCount]"
+            return DapperService<MembersModel>.Query(" select   ac.id,ac.name,ac.email,ac.image,ac.gender,gu.joindate, steps=case when gu.[lastUploadDate]>='" + startDate.Date.ToString("yyyy-MM-dd") + "' and gu.[lastUploadDate]<='" + DateTime.Now.Date.ToString("yyyy-MM-dd") + "' then gu.[monthStepsCount]"
            + "else 0 end, gu.monthDistance as distance  ,gu.[lastUploadDate] ,isAdmin from  [GroupUsers] gu join  accounts ac on gu.accountid = ac.id   where groupid = " + groupId + " order by steps desc OFFSET(" + page + " - 1) *10 ROWS FETCH NEXT 10 ROWS ONLY");
         }
         public IEnumerable<MembersModel> GetTotalSteps(int? groupId, int page)

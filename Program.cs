@@ -1,9 +1,5 @@
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.EntityFrameworkCore;
-//using RashakaGroupsAdmin.Data;
-//using RashakaGroupsAdmin.Models;
-//using RashakaGroupsAdmin.Repository.Interfaces;
-//using RashakaGroupsAdmin.Repository.UniteOfWork;
 using Microsoft.Extensions.FileProviders;
 using Microsoft.Net.Http.Headers;
 using RashakaAdmin.Models;
@@ -18,14 +14,8 @@ builder.Services.AddHttpContextAccessor();
 builder.Services.AddHttpClient();
 builder.Services.AddAutoMapper(AppDomain.CurrentDomain.GetAssemblies());
 
-// Add services to the container.
-//var connectionString = builder.Configuration.GetConnectionString("DapperConnectionString") ?? throw new InvalidOperationException("Connection string 'DefaultConnection' not found.");
-//builder.Services.AddDbContext<ApplicationDbContext>(options =>
-//    options.UseSqlServer(connectionString));
-builder.Services.AddDatabaseDeveloperPageExceptionFilter();
 
-//builder.Services.AddDefaultIdentity<IdentityUser>(options => options.SignIn.RequireConfirmedAccount = true)
-//    .AddEntityFrameworkStores<ApplicationDbContext>();
+builder.Services.AddDatabaseDeveloperPageExceptionFilter();
 builder.Services.AddControllersWithViews();
 builder.Services.AddRazorPages();
 #region MyRegion
@@ -42,13 +32,11 @@ builder.Services.Configure<CookiePolicyOptions>(options =>
     options.MinimumSameSitePolicy = Microsoft.AspNetCore.Http.SameSiteMode.None;
 });
 
-//builder.Services.AddDbContext<ApplicationDbContext>(options =>
-//    options.UseSqlServer(
-//        builder.Configuration.GetConnectionString("DefaultConnection")));
+//builder.Configuration.GetConnectionString("DefaultConnection")));
+builder.Services.AddDbContext<RashakaContext>(options => options.UseSqlServer(builder.Configuration.GetConnectionString("DapperConnectionString")));
+
 builder.Services.AddDatabaseDeveloperPageExceptionFilter();
 
-//builder.Services.AddDefaultIdentity<IdentityUser>(options => options.SignIn.RequireConfirmedAccount = true)
-//    .AddEntityFrameworkStores<ApplicationDbContext>();
 builder.Services.AddControllersWithViews();
 
 //IHttpContextAccessor register
@@ -64,16 +52,10 @@ builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationSc
     options.SlidingExpiration = true;
 });
 #endregion
-//builder.Services.AddAuthentication("auth")
-//            .AddCookie("auth", config =>
-//            {
-//                config.Cookie.Name = "cookie.name";
-//                config.LoginPath = "/users/login";
-//            });
+ 
+ builder.Services.AddDbContext<RashakaContext>(options => options.UseSqlServer(builder.Configuration.GetConnectionString("DapperConnectionString")));
 
 
-
-builder.Services.AddDbContext<RashakaContext>(options => options.UseSqlServer(builder.Configuration.GetConnectionString("DapperConnectionString")));
 builder.Services.AddScoped<IRashakaUniteOfWork, RashakaUniteOfWork>();
 builder.Services.AddScoped<IAdminUsers, AdminUsers>();
 builder.Services.AddScoped<INotification, NotificationService>();

@@ -41,7 +41,7 @@ namespace RashakaGroupsAdmin.Controllers
         }
 
         //[OutputCache(CacheProfile ="steps",Duration =1000)]
-        [HttpPost]
+        //[HttpPost]
         public IActionResult GetGroupSteps(int id)
         {
             var steps = iGroupsService.GetGroupSteps(id);

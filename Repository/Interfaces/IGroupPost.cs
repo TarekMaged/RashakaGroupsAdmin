@@ -1,5 +1,7 @@
 ﻿using RashakaGroupsAdmin.Models;
+using RashakaGroupsAdmin.Services;
 using RashakaGroupsAdmin.ViewModel;
+using X.PagedList;
 
 namespace RashakaGroupsAdmin.Repository.Interfaces
 {
@@ -12,5 +14,12 @@ namespace RashakaGroupsAdmin.Repository.Interfaces
         bool DeletePost(int id);
         bool AddComment(Guid? accountGUID, int postId, string text);
         Comments GetPostComments(CommentModel model);
+        GroupPostsViewModel GetGroupPosts(int? groupId, int? page, string filter);
+
+
+
+
+         IPagedList<GroupPost> GetUserPosts(int? groupId, int accountId, int? page);
+        IPagedList<GroupPost> GetMostInteractivePosts(int? groupId);
     }
 }

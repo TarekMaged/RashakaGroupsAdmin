@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "dgSpecHash": "/Am9PFWNzoPlBjbc348MsaWkbvgLqMWYzVXK0bEPS81QIT1JZWrNtbhMsVtj+fD/dumFUTTCelYMBAqYxJ7aPA==",
+  "dgSpecHash": "IcZIiICh3HU=",
   "success": true,
   "projectFilePath": "F:\\projects\\Final\\RashakaApi_backup\\Groups admin\\RashakaGroupsAdminCore7\\RashakaGroupsAdmin\\RashakaGroupsAdmin.csproj",
   "expectedPackageFiles": [
@@ -51,7 +51,7 @@
     "C:\\Users\\Tarek Web\\.nuget\\packages\\microsoft.identitymodel.protocols.openidconnect\\6.21.0\\microsoft.identitymodel.protocols.openidconnect.6.21.0.nupkg.sha512",
     "C:\\Users\\Tarek Web\\.nuget\\packages\\microsoft.identitymodel.tokens\\6.21.0\\microsoft.identitymodel.tokens.6.21.0.nupkg.sha512",
     "C:\\Users\\Tarek Web\\.nuget\\packages\\microsoft.netcore.platforms\\5.0.0\\microsoft.netcore.platforms.5.0.0.nupkg.sha512",
-    "C:\\Users\\Tarek Web\\.nuget\\packages\\microsoft.netcore.targets\\1.1.0\\microsoft.netcore.targets.1.1.0.nupkg.sha512",
+    "C:\\Program Files\\dotnet\\sdk\\NuGetFallbackFolder\\microsoft.netcore.targets\\1.1.0\\microsoft.netcore.targets.1.1.0.nupkg.sha512",
     "C:\\Users\\Tarek Web\\.nuget\\packages\\microsoft.sqlserver.server\\1.0.0\\microsoft.sqlserver.server.1.0.0.nupkg.sha512",
     "C:\\Users\\Tarek Web\\.nuget\\packages\\microsoft.typescript.msbuild\\5.3.2\\microsoft.typescript.msbuild.5.3.2.nupkg.sha512",
     "C:\\Users\\Tarek Web\\.nuget\\packages\\microsoft.win32.registry\\5.0.0\\microsoft.win32.registry.5.0.0.nupkg.sha512",
@@ -69,7 +69,7 @@
     "C:\\Users\\Tarek Web\\.nuget\\packages\\system.io\\4.3.0\\system.io.4.3.0.nupkg.sha512",
     "C:\\Users\\Tarek Web\\.nuget\\packages\\system.memory\\4.5.4\\system.memory.4.5.4.nupkg.sha512",
     "C:\\Users\\Tarek Web\\.nuget\\packages\\system.memory.data\\1.0.2\\system.memory.data.1.0.2.nupkg.sha512",
-    "C:\\Users\\Tarek Web\\.nuget\\packages\\system.numerics.vectors\\4.5.0\\system.numerics.vectors.4.5.0.nupkg.sha512",
+    "C:\\Program Files\\dotnet\\sdk\\NuGetFallbackFolder\\system.numerics.vectors\\4.5.0\\system.numerics.vectors.4.5.0.nupkg.sha512",
     "C:\\Users\\Tarek Web\\.nuget\\packages\\system.reflection\\4.3.0\\system.reflection.4.3.0.nupkg.sha512",
     "C:\\Users\\Tarek Web\\.nuget\\packages\\system.reflection.primitives\\4.3.0\\system.reflection.primitives.4.3.0.nupkg.sha512",
     "C:\\Users\\Tarek Web\\.nuget\\packages\\system.resources.resourcemanager\\4.3.0\\system.resources.resourcemanager.4.3.0.nupkg.sha512",
@@ -92,13 +92,27 @@
   ],
   "logs": [
     {
+      "code": "NU1903",
+      "level": "Warning",
+      "message": "Package 'AutoMapper' 12.0.1 has a known high severity vulnerability, https://github.com/advisories/GHSA-rvv3-g6hj-g44x",
+      "projectPath": "F:\\projects\\Final\\RashakaApi_backup\\Groups admin\\RashakaGroupsAdminCore7\\RashakaGroupsAdmin\\RashakaGroupsAdmin.csproj",
+      "warningLevel": 1,
+      "filePath": "F:\\projects\\Final\\RashakaApi_backup\\Groups admin\\RashakaGroupsAdminCore7\\RashakaGroupsAdmin\\RashakaGroupsAdmin.csproj",
+      "libraryId": "AutoMapper",
+      "targetGraphs": [
+        "net9.0"
+      ]
+    },
+    {
       "code": "NU1701",
       "level": "Warning",
+      "message": "Package 'Microsoft.AspNet.Identity.Core 2.2.3' was restored using '.NETFramework,Version=v4.6.1, .NETFramework,Version=v4.6.2, .NETFramework,Version=v4.7, .NETFramework,Version=v4.7.1, .NETFramework,Version=v4.7.2, .NETFramework,Version=v4.8, .NETFramework,Version=v4.8.1' instead of the project target framework 'net9.0'. This package may not be fully compatible with your project.",
+      "projectPath": "F:\\projects\\Final\\RashakaApi_backup\\Groups admin\\RashakaGroupsAdminCore7\\RashakaGroupsAdmin\\RashakaGroupsAdmin.csproj",
       "warningLevel": 1,
-      "message": "Package 'Microsoft.AspNet.Identity.Core 2.2.3' was restored using '.NETFramework,Version=v4.6.1, .NETFramework,Version=v4.6.2, .NETFramework,Version=v4.7, .NETFramework,Version=v4.7.1, .NETFramework,Version=v4.7.2, .NETFramework,Version=v4.8, .NETFramework,Version=v4.8.1' instead of the project target framework 'net7.0'. This package may not be fully compatible with your project.",
+      "filePath": "F:\\projects\\Final\\RashakaApi_backup\\Groups admin\\RashakaGroupsAdminCore7\\RashakaGroupsAdmin\\RashakaGroupsAdmin.csproj",
       "libraryId": "Microsoft.AspNet.Identity.Core",
       "targetGraphs": [
-        "net7.0"
+        "net9.0"
       ]
     }
   ]

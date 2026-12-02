@@ -16,7 +16,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("RashakaGroupsAdmin")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+687601da3f00284381c6269a76e90093c90c11ce")]
 [assembly: System.Reflection.AssemblyProductAttribute("RashakaGroupsAdmin")]
 [assembly: System.Reflection.AssemblyTitleAttribute("RashakaGroupsAdmin")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
